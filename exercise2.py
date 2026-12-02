@@ -38,6 +38,15 @@ class SAES_CBC:
         '''
         ciphertext = b''
         #TODO: Your code should go here
+
+        previous_block = self.iv
+
+        for i in range(0, len(plaintext), self.blocksize) :
+            block = plaintext[i : i + self.blocksize]
+            xor_block = strxor(block, previous_block)
+            encrypted_block = self.block_cipher.encrypt(xor_block)
+            ciphertext = ciphertext + encrypted_block
+            previous_block = encrypted_block
         return ciphertext
 
     def decrypt(self, ciphertext: bytes) -> bytes:
@@ -51,6 +60,14 @@ class SAES_CBC:
         '''
         plaintext = b''
         #TODO: Your code should go here
+
+        previous_block = self.iv
+        for i in range(0, len(ciphertext), self.blocksize) :
+            block = ciphertext[i : i + self.blocksize]
+            decrypted_block = self.block_cipher.decrypt(block)
+            xor_block = strxor(decrypted_block, previous_block)
+            plaintext = plaintext + xor_block
+            previous_block = block
         return plaintext
 
 if __name__ == '__main__':
